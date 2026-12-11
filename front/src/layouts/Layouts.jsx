@@ -1,4 +1,4 @@
-import { NavLink, Outlet, Link } from "react-router-dom";
+import { NavLink, Outlet, Link, Navigate } from "react-router-dom";
 import {
   Activity,
   CircleUserRound,
@@ -13,6 +13,8 @@ import {
 import { useState } from "react";
 import Brand from "../components/Brand.jsx";
 import InstallAppButton from "../components/pwa/InstallAppButton.jsx";
+import { ApiConnectionBadge } from "../components/pwa/PwaProvider.jsx";
+import { useAuth } from "../contexts/AuthContext.jsx";
 
 const citizenLinks = [
   { to: "/ciudadano", label: "Inicio", icon: House, end: true },
@@ -21,6 +23,11 @@ const citizenLinks = [
   { to: "/ciudadano/pedidos", label: "Mis pedidos", icon: ClipboardList },
   { to: "/ciudadano/perfil", label: "Perfil", icon: CircleUserRound },
 ];
+function AuthControl({ compact = false }) {
+  const { user, signOut } = useAuth();
+  if (!user) return <Link to="/acceso" className="button button-secondary access-nav">Acceder</Link>;
+  return <span className={`session-control ${compact ? "session-compact" : ""}`}><span className="session-user">{user.nombre}</span><button className="text-button" onClick={signOut}>Salir</button></span>;
+}
 export function SiteLayout() {
   return (
     <>
@@ -33,6 +40,8 @@ export function SiteLayout() {
             <Link to="/descargar">Instalar AquaLink</Link>
             <Link to="/proveedor">Portal proveedor</Link>
           </nav>
+          <ApiConnectionBadge />
+          <AuthControl />
           <InstallAppButton />
         </div>
       </header>
@@ -42,6 +51,9 @@ export function SiteLayout() {
 }
 export function CitizenLayout() {
   const [open, setOpen] = useState(false);
+  const { user, checkingSession } = useAuth();
+  if (checkingSession) return <main className="mobile-page"><p className="notice">Verificando sesión…</p></main>;
+  if (user?.rol === "PROVEEDOR") return <Navigate to="/proveedor" replace />;
   return (
     <div className="app-shell">
       <header className="mobile-header">
@@ -53,8 +65,8 @@ export function CitizenLayout() {
           {open ? <X /> : <Menu />}
         </button>
         <Brand />
-        <Link to="/ciudadano/perfil" className="avatar">
-          A
+        <Link to="/ciudadano/perfil" className="avatar" aria-label="Abrir perfil">
+          {(user?.nombre || "A").slice(0, 1).toUpperCase()}
         </Link>
       </header>
       {open && (
@@ -87,6 +99,9 @@ const providerLinks = [
   { to: "/proveedor/pedidos", label: "Pedidos y grupos", icon: ClipboardList },
 ];
 export function ProviderLayout() {
+  const { user, checkingSession } = useAuth();
+  if (checkingSession) return <main className="mobile-page"><p className="notice">Verificando sesión…</p></main>;
+  if (user?.rol === "CIUDADANO") return <Navigate to="/ciudadano" replace />;
   return (
     <div className="provider-shell">
       <aside className="provider-sidebar">
@@ -116,10 +131,8 @@ export function ProviderLayout() {
             <p className="eyebrow">AQUALINK SD</p>
             <strong>Panel del proveedor</strong>
           </div>
-          <span className="provider-user">
-            <span className="avatar">P</span>
-            <span>Proveedor</span>
-          </span>
+          <ApiConnectionBadge />
+          <AuthControl compact />
         </header>
         <Outlet />
       </main>
