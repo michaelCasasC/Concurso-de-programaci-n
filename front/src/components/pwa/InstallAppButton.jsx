@@ -2,10 +2,10 @@ import { Download } from 'lucide-react';
 import { useState } from 'react';
 import { usePwa } from './PwaProvider.jsx';
 export default function InstallAppButton({ className = 'button button-secondary' }) {
-  const { canInstall, installed, standalone, installApp } = usePwa();
+  const { canInstall, installed, standalone, native, installApp } = usePwa();
   const [showHelp, setShowHelp] = useState(false);
   const ios = /iPad|iPhone|iPod/.test(navigator.userAgent) && !window.navigator.standalone;
-  if (installed || standalone) return null;
+  if (installed || standalone || native) return null;
   const instructions = ios
     ? 'En Safari, toca Compartir y elige “Añadir a pantalla de inicio”.'
     : 'Abre el menú del navegador y busca “Instalar aplicación” o “Instalar AquaLink”. La opción aparece cuando el navegador considera que la PWA está lista.';

@@ -34,6 +34,9 @@ export default function LandingPage() {
                 Solicitar agua <ArrowRight size={18} />
               </Link>
               <InstallAppButton />
+              <Link className="button button-secondary" to="/descargar">
+                Instalar o compartir AquaLink <ArrowRight size={18} />
+              </Link>
             </div>
             <div className="hero-footnote">
               <ShieldCheck size={16} /> Tus solicitudes se envían directamente al proveedor
@@ -190,6 +193,7 @@ export default function LandingPage() {
             <Link to="/ciudadano">Portal ciudadano</Link>
             <Link to="/proveedor">Portal proveedor</Link>
             <Link to="/ahorro">Simulador de ahorro</Link>
+            <Link to="/descargar">Instalar o compartir AquaLink</Link>
           </div>
         </div>
         <div className="container footer-bottom">

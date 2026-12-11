@@ -1,2 +1,76 @@
-.modal-backdrop{position:fixed;z-index:150;inset:0;display:grid;place-items:center;background:#0f172a75;padding:20px}.install-dialog{position:relative;width:min(390px,100%);border-radius:18px;background:white;padding:26px;box-shadow:0 24px 70px #0f172a40}.install-dialog h2{margin:16px 0 8px;font-size:20px}.install-dialog p{margin:0 0 20px;color:#64748b;font-size:13px;line-height:1.65}.dialog-close{position:absolute;top:12px;right:13px;width:32px;height:32px;border:0;border-radius:9px;background:#f1f5f9;color:#64748b;font-size:21px}
-@media(max-width:700px){.provider-sidebar{position:static;display:flex;height:auto;flex-direction:row;align-items:center;justify-content:space-between;padding:9px 15px}.provider-sidebar .brand{font-size:15px}.provider-sidebar .brand-mark{width:30px;height:30px}.provider-sidebar .sidebar-label,.provider-sidebar .sidebar-bottom{display:none}.provider-sidebar nav{display:flex;gap:4px}.provider-sidebar nav a{gap:6px;padding:9px 8px;font-size:10px}.provider-sidebar nav a svg{width:15px}.provider-shell{display:block}}
+.modal-backdrop {
+  position: fixed;
+  z-index: 150;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: #0f172a75;
+  padding: 20px;
+}
+.install-dialog {
+  position: relative;
+  width: min(390px, 100%);
+  border-radius: 18px;
+  background: white;
+  padding: 26px;
+  box-shadow: 0 24px 70px #0f172a40;
+}
+.install-dialog h2 {
+  margin: 16px 0 8px;
+  font-size: 20px;
+}
+.install-dialog p {
+  margin: 0 0 20px;
+  color: #64748b;
+  font-size: 13px;
+  line-height: 1.65;
+}
+.dialog-close {
+  position: absolute;
+  top: 12px;
+  right: 13px;
+  width: 32px;
+  height: 32px;
+  border: 0;
+  border-radius: 9px;
+  background: #f1f5f9;
+  color: #64748b;
+  font-size: 21px;
+}
+@media (max-width: 700px) {
+  .provider-sidebar {
+    position: static;
+    display: flex;
+    height: auto;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    padding: 9px 15px;
+  }
+  .provider-sidebar .brand {
+    font-size: 15px;
+  }
+  .provider-sidebar .brand-mark {
+    width: 30px;
+    height: 30px;
+  }
+  .provider-sidebar .sidebar-label,
+  .provider-sidebar .sidebar-bottom {
+    display: none;
+  }
+  .provider-sidebar nav {
+    display: flex;
+    gap: 4px;
+  }
+  .provider-sidebar nav a {
+    gap: 6px;
+    padding: 9px 8px;
+    font-size: 10px;
+  }
+  .provider-sidebar nav a svg {
+    width: 15px;
+  }
+  .provider-shell {
+    display: block;
+  }
+}

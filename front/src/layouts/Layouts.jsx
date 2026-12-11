@@ -4,6 +4,7 @@ import {
   CircleUserRound,
   ClipboardList,
   House,
+  MapPinned,
   Menu,
   Plus,
   Truck,
@@ -15,7 +16,7 @@ import InstallAppButton from "../components/pwa/InstallAppButton.jsx";
 
 const citizenLinks = [
   { to: "/ciudadano", label: "Inicio", icon: House, end: true },
-  { to: "/ciudadano/mapa", label: "Mapa", icon: Map },
+  { to: "/ciudadano/mapa", label: "Mapa", icon: MapPinned },
   { to: "/ciudadano/solicitar", label: "Solicitar", icon: Plus },
   { to: "/ciudadano/pedidos", label: "Mis pedidos", icon: ClipboardList },
   { to: "/ciudadano/perfil", label: "Perfil", icon: CircleUserRound },
@@ -29,6 +30,7 @@ export function SiteLayout() {
           <nav className="desktop-nav">
             <a href="/#como-funciona">Cómo funciona</a>
             <Link to="/ahorro">Simulador de ahorro</Link>
+            <Link to="/descargar">Instalar AquaLink</Link>
             <Link to="/proveedor">Portal proveedor</Link>
           </nav>
           <InstallAppButton />
