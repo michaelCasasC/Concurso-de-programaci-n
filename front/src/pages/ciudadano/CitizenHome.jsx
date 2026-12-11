@@ -18,7 +18,7 @@ export default function CitizenHome() {
     <div className="mobile-page">
       <div className="greeting-row">
         <div>
-          <p className="eyebrow">AQUALINK · SANTO DOMINGO</p>
+          <p className="eyebrow">AQUAFAST · SANTO DOMINGO</p>
           <h1>
             Hola, {user?.nombre || "comunidad"}
           </h1>

@@ -18,7 +18,7 @@ export default function ProfilePage() {
       <div className="page-heading">
         <span className="eyebrow">TU ESPACIO</span>
         <h1>Perfil</h1>
-        <p>Tu cuenta y preferencias de AquaLink SD.</p>
+        <p>Tu cuenta y preferencias de AquaFast SD.</p>
       </div>
       <div className="profile-card">
         <span className="avatar avatar-profile">{(user?.nombre || "A").slice(0, 1).toUpperCase()}</span>
@@ -35,7 +35,7 @@ export default function ProfilePage() {
             <Smartphone />
           </span>
           <span>
-            <b>{installed || standalone ? "AquaLink instalada" : "Instala AquaLink"}</b>
+            <b>{installed || standalone ? "AquaFast instalada" : "Instala AquaFast"}</b>
             <small>Acceso rápido desde tu dispositivo</small>
           </span>
           <InstallAppButton className="profile-install" />
@@ -68,7 +68,7 @@ export default function ProfilePage() {
             <CircleHelp />
           </span>
           <span>
-            <b>Acerca de AquaLink SD</b>
+            <b>Acerca de AquaFast SD</b>
             <small>Cada gota cuenta, cada entrega importa.</small>
           </span>
           <ChevronRight />

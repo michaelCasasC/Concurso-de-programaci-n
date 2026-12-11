@@ -1,6 +1,6 @@
 {
-  "appId": "ec.aqualink.sd",
-  "appName": "AquaLink SD",
+  "appId": "ec.aquafast.sd",
+  "appName": "AquaFast SD",
   "webDir": "dist",
   "server": {
     "androidScheme": "https"

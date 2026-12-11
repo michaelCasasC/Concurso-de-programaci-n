@@ -49,7 +49,11 @@ export default function OrdersPage() {
                       <Droplets size={15} />
                       {number(item.litros)} litros
                     </span>
-                    <span>{money(item.costoEstimado)} estimado</span>
+                    <span>
+                      {item.costoEstimado == null
+                        ? "Costo al agrupar"
+                        : `${money(item.costoEstimado)} estimado`}
+                    </span>
                   </div>
                   <div className="order-list-foot">
                     <span>

@@ -1,7 +1,7 @@
 <?xml version='1.0' encoding='utf-8'?>
 <resources>
-    <string name="app_name">AquaLink SD</string>
-    <string name="title_activity_main">AquaLink SD</string>
-    <string name="package_name">ec.aqualink.sd</string>
-    <string name="custom_url_scheme">ec.aqualink.sd</string>
+    <string name="app_name">AquaFast SD</string>
+    <string name="title_activity_main">AquaFast SD</string>
+    <string name="package_name">ec.aquafast.sd</string>
+    <string name="custom_url_scheme">ec.aquafast.sd</string>
 </resources>

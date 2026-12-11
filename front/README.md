@@ -1,6 +1,6 @@
-# AquaLink SD · Frontend
+# AquaFast SD · Frontend
 
-Interfaz PWA para el portal ciudadano y el portal proveedor de AquaLink SD.
+Interfaz PWA para el portal ciudadano y el portal proveedor de AquaFast SD.
 
 ## Desarrollo local
 
@@ -16,7 +16,7 @@ Ejecuta `npm run build` y luego `npm run preview` para revisar la compilación d
 
 ## Distribución web y Android
 
-La página `/descargar` muestra las dos opciones para las familias y un QR que abre esa misma página. El QR se genera localmente en el navegador. Comparte el QR únicamente después de publicar AquaLink con el dominio HTTPS definitivo; un QR creado desde localhost solo abre localhost.
+La página `/descargar` muestra las dos opciones para las familias y un QR que abre esa misma página. El QR se genera localmente en el navegador. Comparte el QR únicamente después de publicar AquaFast con el dominio HTTPS definitivo; un QR creado desde localhost solo abre localhost.
 
 La PWA se instala desde ese dominio en Android o iOS con el menú del navegador. El APK se muestra como descarga cuando `VITE_ANDROID_APK_URL` apunta al archivo oficial publicado en HTTPS. El proyecto incluye `capacitor.config.json` para empaquetar la interfaz de Android. El backend también debe permitir por CORS el origen `https://localhost` usado por la app Android para que sus solicitudes funcionen.
 

@@ -28,22 +28,50 @@ function AuthControl({ compact = false }) {
   if (!user) return <Link to="/acceso" className="button button-secondary access-nav">Acceder</Link>;
   return <span className={`session-control ${compact ? "session-compact" : ""}`}><span className="session-user">{user.nombre}</span><button className="text-button" onClick={signOut}>Salir</button></span>;
 }
+function PublicLinks({ onNavigate, mobile = false }) {
+  return (
+    <nav className={mobile ? "site-mobile-links" : "desktop-nav"} aria-label="Navegación principal">
+      <Link to="/#como-funciona" onClick={onNavigate}>Cómo funciona</Link>
+      <Link to="/ahorro" onClick={onNavigate}>Simulador de ahorro</Link>
+      <Link to="/descargar" onClick={onNavigate}>Instalar AquaFast</Link>
+      <Link to="/proveedor" onClick={onNavigate}>Portal proveedor</Link>
+    </nav>
+  );
+}
 export function SiteLayout() {
+  const [menuOpen, setMenuOpen] = useState(false);
   return (
     <>
       <header className="site-header">
         <div className="container header-inner">
           <Brand />
-          <nav className="desktop-nav">
-            <a href="/#como-funciona">Cómo funciona</a>
-            <Link to="/ahorro">Simulador de ahorro</Link>
-            <Link to="/descargar">Instalar AquaLink</Link>
-            <Link to="/proveedor">Portal proveedor</Link>
-          </nav>
-          <ApiConnectionBadge />
-          <AuthControl />
-          <InstallAppButton />
+          <PublicLinks />
+          <div className="header-actions">
+            <ApiConnectionBadge />
+            <AuthControl />
+            <InstallAppButton className="button button-secondary header-install" />
+          </div>
+          <button
+            className="site-menu-toggle"
+            type="button"
+            aria-label={menuOpen ? "Cerrar men?" : "Abrir men?"}
+            aria-expanded={menuOpen}
+            aria-controls="site-mobile-menu"
+            onClick={() => setMenuOpen((open) => !open)}
+          >
+            {menuOpen ? <X size={20} /> : <Menu size={20} />}
+          </button>
         </div>
+        {menuOpen && (
+          <div className="site-mobile-menu" id="site-mobile-menu">
+            <PublicLinks mobile onNavigate={() => setMenuOpen(false)} />
+            <div className="site-mobile-actions">
+              <ApiConnectionBadge />
+              <AuthControl />
+              <InstallAppButton className="button button-secondary" />
+            </div>
+          </div>
+        )}
       </header>
       <Outlet />
     </>
@@ -56,6 +84,23 @@ export function CitizenLayout() {
   if (user?.rol === "PROVEEDOR") return <Navigate to="/proveedor" replace />;
   return (
     <div className="app-shell">
+      <aside className="citizen-sidebar">
+        <Brand light />
+        <p className="citizen-sidebar-label">TU CUENTA</p>
+        <nav aria-label="Navegación ciudadana">
+          {citizenLinks.map(({ to, label, icon: Icon, end }) => (
+            <NavLink key={to} to={to} end={end}>
+              <Icon size={18} />
+              <span>{label}</span>
+            </NavLink>
+          ))}
+        </nav>
+        <div className="citizen-sidebar-bottom">
+          <span>{user?.nombre || "Modo demostración"}</span>
+          <InstallAppButton className="button button-secondary" />
+          <Link to="/" className="sidebar-back">Volver al inicio</Link>
+        </div>
+      </aside>
       <header className="mobile-header">
         <button
           className="icon-button"
@@ -128,7 +173,7 @@ export function ProviderLayout() {
       <main className="provider-main">
         <header className="provider-topbar">
           <div>
-            <p className="eyebrow">AQUALINK SD</p>
+            <p className="eyebrow">AQUAFAST SD</p>
             <strong>Panel del proveedor</strong>
           </div>
           <ApiConnectionBadge />

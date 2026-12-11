@@ -1,6 +1,10 @@
 import { lazy, Suspense } from "react";
 import { BrowserRouter, Navigate, Route, Routes } from "react-router-dom";
-import { SiteLayout, CitizenLayout, ProviderLayout } from "./layouts/Layouts.jsx";
+import {
+  SiteLayout,
+  CitizenLayout,
+  ProviderLayout,
+} from "./layouts/Layouts.jsx";
 import Loading from "./components/Loading.jsx";
 import { PwaProvider } from "./components/pwa/PwaProvider.jsx";
 import { AuthProvider } from "./contexts/AuthContext.jsx";
@@ -11,8 +15,12 @@ const RequestPage = lazy(() => import("./pages/ciudadano/RequestPage.jsx"));
 const MapPage = lazy(() => import("./pages/ciudadano/MapPage.jsx"));
 const OrdersPage = lazy(() => import("./pages/ciudadano/OrdersPage.jsx"));
 const ProfilePage = lazy(() => import("./pages/ciudadano/ProfilePage.jsx"));
-const ProviderDashboard = lazy(() => import("./pages/proveedor/ProviderDashboard.jsx"));
-const ProviderOrders = lazy(() => import("./pages/proveedor/ProviderOrders.jsx"));
+const ProviderDashboard = lazy(
+  () => import("./pages/proveedor/ProviderDashboard.jsx"),
+);
+const ProviderOrders = lazy(
+  () => import("./pages/proveedor/ProviderOrders.jsx"),
+);
 const SavingsPage = lazy(() => import("./pages/SavingsPage.jsx"));
 const DownloadPage = lazy(() => import("./pages/DownloadPage.jsx"));
 const AccessPage = lazy(() => import("./pages/AccessPage.jsx"));

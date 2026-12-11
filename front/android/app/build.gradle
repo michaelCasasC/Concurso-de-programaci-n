@@ -1,10 +1,10 @@
 apply plugin: 'com.android.application'
 
 android {
-    namespace = "ec.aqualink.sd"
+    namespace = "ec.aquafast.sd"
     compileSdk = rootProject.ext.compileSdkVersion
     defaultConfig {
-        applicationId "ec.aqualink.sd"
+        applicationId "ec.aquafast.sd"
         minSdkVersion rootProject.ext.minSdkVersion
         targetSdkVersion rootProject.ext.targetSdkVersion
         versionCode 1

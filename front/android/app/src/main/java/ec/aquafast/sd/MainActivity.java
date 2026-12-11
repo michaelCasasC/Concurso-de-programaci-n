@@ -1,4 +1,4 @@
-package ec.aqualink.sd;
+package ec.aquafast.sd;
 
 import com.getcapacitor.BridgeActivity;
 
