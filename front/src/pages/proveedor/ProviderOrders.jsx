@@ -83,7 +83,7 @@ export default function ProviderOrders() {
       const generatedCount = result?.gruposGenerados?.length;
       setNotice(generatedCount === 0
         ? "La API revisó las solicitudes; por ahora no encontró un grupo compatible."
-        : "El backend creó los grupos. Se actualizaron los pedidos y la capacidad del proveedor.");
+        : "Grupo generado");
       await load();
     } catch (reason) {
       setError(`${reason.message} No se crearon grupos.`);
