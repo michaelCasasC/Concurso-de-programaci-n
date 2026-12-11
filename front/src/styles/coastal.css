@@ -41,9 +41,17 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 .desktop-nav { display: flex; flex: 1; justify-content: center; gap: clamp(14px, 2vw, 30px); color: #526b7b; font-size: 13px; font-weight: 570; white-space: nowrap; }
 .desktop-nav a, .site-mobile-links a { transition: color .16s ease; }
 .desktop-nav a:hover, .site-mobile-links a:hover { color: var(--coast-700); }
-.header-actions { display: flex; align-items: center; gap: 12px; }
+.header-actions { display: flex; align-items: center; gap: 22px; }
 .header-actions .api-badge { padding: 8px 11px; }
 .header-actions .access-nav, .header-actions .header-install { min-height: 43px; }
+.header-actions .header-install { margin-left: 2px; padding-inline: 19px; }
+.session-control { display: inline-flex; min-height: 42px; align-items: center; gap: 9px; border: 1px solid #e0e8eb; border-radius: 10px; background: #fff; padding: 4px 7px; color: #405c6c; }
+.session-avatar { display: grid; width: 30px; height: 30px; flex: none; place-items: center; border-radius: 8px; background: var(--coast-100); color: var(--coast-800); font-size: 10px; font-weight: 750; }
+.session-user { max-width: 155px; color: var(--coast-900); font-size: 12px; font-weight: 650; }
+.session-signout { align-self: stretch; border: 0; border-left: 1px solid #e5ecef; background: transparent; padding: 0 5px 0 12px; color: var(--coast-700); font-size: 11px; font-weight: 650; }
+.session-signout:hover { color: var(--coast-950); }
+.session-compact { gap: 7px; }
+.session-compact .session-user { max-width: 110px; }
 .site-menu-toggle { display: none; width: 42px; height: 42px; place-items: center; border: 1px solid var(--line); border-radius: 10px; background: #fff; color: var(--coast-900); }
 .site-mobile-menu { display: none; }
 .button { min-height: 48px; gap: 10px; padding: 0 19px; border-radius: 9px; font-size: 13px; font-weight: 650; transition: background .18s ease, border-color .18s ease, color .18s ease, transform .18s ease; }
@@ -366,6 +374,7 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
   .provider-sidebar nav a svg { width: 15px; }
   .provider-topbar { position: static; height: 61px; gap: 9px; padding-inline: 14px; }
   .provider-topbar .api-badge { display: none; }
+  .provider-topbar .session-control .session-user { display: none; }
   .dashboard-content { padding: 22px 15px 35px; }
   .dashboard-title { align-items: flex-start; }
   .dashboard-title h1 { font-size: 23px; }

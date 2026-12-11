@@ -26,7 +26,20 @@ const citizenLinks = [
 function AuthControl({ compact = false }) {
   const { user, signOut } = useAuth();
   if (!user) return <Link to="/acceso" className="button button-secondary access-nav">Acceder</Link>;
-  return <span className={`session-control ${compact ? "session-compact" : ""}`}><span className="session-user">{user.nombre}</span><button className="text-button" onClick={signOut}>Salir</button></span>;
+  const initials = user.nombre
+    .trim()
+    .split(/\s+/)
+    .slice(0, 2)
+    .map((part) => part[0])
+    .join("")
+    .toUpperCase();
+  return (
+    <span className={`session-control ${compact ? "session-compact" : ""}`}>
+      <span className="session-avatar" aria-hidden="true">{initials}</span>
+      <span className="session-user">{user.nombre}</span>
+      <button className="session-signout" type="button" onClick={signOut}>Salir</button>
+    </span>
+  );
 }
 function PublicLinks({ onNavigate, mobile = false }) {
   return (
@@ -47,7 +60,6 @@ export function SiteLayout() {
           <Brand />
           <PublicLinks />
           <div className="header-actions">
-            <ApiConnectionBadge />
             <AuthControl />
             <InstallAppButton className="button button-secondary header-install" />
           </div>
