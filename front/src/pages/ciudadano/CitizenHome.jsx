@@ -1,16 +1,26 @@
+import { useEffect, useState } from "react";
 import { ArrowRight, Clock3, Droplets, MapPinned, Plus, Truck, Users } from "lucide-react";
 import { Link } from "react-router-dom";
 import StatusBadge from "../../components/StatusBadge.jsx";
 import { DEMO_REQUESTS, number } from "../../utils/format.js";
+import { getRequests } from "../../services/api.js";
+import { useAuth } from "../../contexts/AuthContext.jsx";
 export default function CitizenHome() {
-  const current = DEMO_REQUESTS[0];
+  const [requests, setRequests] = useState(null);
+  const [demo, setDemo] = useState(false);
+  const { user } = useAuth();
+  useEffect(() => {
+    getRequests().then((data) => setRequests(Array.isArray(data) ? data : [])).catch(() => { setRequests(DEMO_REQUESTS); setDemo(true); });
+  }, []);
+  const current = requests?.slice().sort((a, b) => new Date(b.createdAt || 0) - new Date(a.createdAt || 0))[0];
+  const progress = { PENDIENTE: 15, AGRUPADA: 38, CONFIRMADA: 58, EN_CAMINO: 82, ENTREGADA: 100 }[current?.estado] ?? 0;
   return (
     <div className="mobile-page">
       <div className="greeting-row">
         <div>
           <p className="eyebrow">AQUALINK · SANTO DOMINGO</p>
           <h1>
-            Hola, comunidad <span className="wave">✦</span>
+            Hola, {user?.nombre || "comunidad"}
           </h1>
           <p className="muted">¿En qué podemos ayudarte hoy?</p>
         </div>
@@ -40,6 +50,7 @@ export default function CitizenHome() {
           Ver pedidos <ArrowRight size={14} />
         </Link>
       </div>
+      {current ? (
       <article className="order-card">
         <div className="order-card-top">
           <div className="order-symbol">
@@ -57,21 +68,28 @@ export default function CitizenHome() {
           </span>
         </div>
         <div className="progress-track">
-          <span style={{ width: "52%" }} />
+          <span style={{ width: `${progress}%` }} />
         </div>
         <div className="order-card-bottom">
-          <span>Coordinación en proceso</span>
+          <span>{current.estado === "ENTREGADA" ? "Entrega completada" : current.estado === "EN_CAMINO" ? "El tanquero está en camino" : "Seguimiento del pedido"}</span>
           <Link to="/ciudadano/pedidos">Ver detalle</Link>
         </div>
-        <p className="demo-label">Ejemplo demostrativo · no es un pedido real</p>
+        {demo && <p className="demo-label">Ejemplo demostrativo · no es un pedido real</p>}
       </article>
+      ) : (
+        <article className="order-card">
+          <h3>{requests === null ? "Consultando tus pedidos…" : "Todavía no tienes solicitudes"}</h3>
+          <p className="muted">Cuando registres una solicitud aparecerá aquí.</p>
+          <Link className="small-link" to="/ciudadano/solicitar">Crear solicitud <ArrowRight size={14} /></Link>
+        </article>
+      )}
       <div className="quick-grid">
         <Link to="/ciudadano/mapa">
           <span className="quick-icon">
             <MapPinned />
           </span>
           <b>Explorar mapa</b>
-          <small>Solicitudes de ejemplo</small>
+          <small>Explora puntos en el mapa</small>
         </Link>
         <Link to="/ciudadano/pedidos">
           <span className="quick-icon aqua">
@@ -98,8 +116,7 @@ export default function CitizenHome() {
       <div className="info-note">
         <span className="info-dot" />
         <p>
-          Los pedidos de muestra están identificados como demostración. Una solicitud real requiere
-          conexión con el servidor.
+          {demo ? "El servidor no respondió. Esta vista muestra ejemplos ficticios; no corresponden a pedidos reales." : "Tus pedidos se consultan desde la API. Una solicitud nueva requiere conexión."}
         </p>
       </div>
     </div>

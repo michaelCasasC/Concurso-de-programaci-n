@@ -18,4 +18,6 @@ Las rutas de `/ciudadano` y `/proveedor` son experiencias de demostración. Los 
 
 ## API
 
-La capa `src/services/api.js` centraliza las llamadas acordadas: solicitudes, proveedores, grupos y dashboard. La interfaz no guarda respuestas personales de API en caché. La precarga del service worker cubre únicamente los recursos estáticos de la aplicación.
+La capa `src/services/api.js` centraliza las llamadas acordadas: health, registro e inicio de sesión, usuario actual, solicitudes, proveedores, grupos y dashboard. El token Bearer se conserva en `sessionStorage` y se elimina al cerrar sesión o cuando vence. La interfaz no guarda respuestas personales de API en caché. La precarga del service worker cubre únicamente los recursos estáticos de la aplicación.
+
+El frontend usa `GET /health`, `POST /auth/register`, `POST /auth/login`, `GET /auth/me`, `GET/POST /solicitudes`, `GET /solicitudes/:id`, `GET /proveedores`, `GET /grupos`, `GET /grupos/:id`, `POST /grupos/generar`, `PATCH /grupos/:id/estado` y `GET /dashboard`. Las pantallas muestran ejemplos claramente rotulados si la API falla; los botones de escritura no simulan confirmaciones.

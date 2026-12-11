@@ -4,10 +4,11 @@ import { Link } from "react-router-dom";
 import LocationPicker from "../../components/LocationPicker.jsx";
 import { createRequest } from "../../services/api.js";
 import { useNetwork } from "../../hooks/useNetwork.js";
+import { useAuth } from "../../contexts/AuthContext.jsx";
 export default function RequestPage() {
   const online = useNetwork();
+  const { user } = useAuth();
   const [form, setForm] = useState({
-    nombre: "",
     sector: "",
     direccion: "",
     litros: "1200",
@@ -61,16 +62,6 @@ export default function RequestPage() {
       </div>
       <form className="panel request-form" onSubmit={submit}>
         <label>
-          Nombre del solicitante
-          <input
-            required
-            maxLength="80"
-            value={form.nombre}
-            onChange={change("nombre")}
-            placeholder="Tu nombre"
-          />
-        </label>
-        <label>
           Sector
           <select required value={form.sector} onChange={change("sector")}>
             <option value="">Selecciona tu sector</option>
@@ -97,15 +88,15 @@ export default function RequestPage() {
             <Droplets size={17} />
             <input
               type="number"
-              min="100"
-              max="30000"
-              step="100"
+              min="1"
+              max="10000"
+              step="1"
               required
               value={form.litros}
               onChange={change("litros")}
             />
           </div>
-          <small>Ingresa una cantidad en múltiplos de 100 litros.</small>
+            <small>El backend admite solicitudes entre 1 y 10.000 litros.</small>
         </label>
         <div>
           <label className="label-block">Ubicación de entrega</label>
@@ -113,7 +104,7 @@ export default function RequestPage() {
         </div>
         <div className="form-trust">
           <CheckCircle2 size={17} />
-          <span>Tu ubicación solo se usa para coordinar esta solicitud con el proveedor.</span>
+          <span>{user ? `La solicitud se asociará a tu cuenta: ${user.nombre}.` : "La solicitud se asociará a la cuenta ciudadana de demostración configurada en el backend."}</span>
         </div>
         {error && (
           <p className="form-error" role="alert">
