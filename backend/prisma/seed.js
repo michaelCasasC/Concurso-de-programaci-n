@@ -1,9 +1,10 @@
 import { PrismaClient } from "@prisma/client";
+import bcrypt from "bcryptjs";
 
 const prisma = new PrismaClient();
 
-// Hash marcador: son cuentas ficticias de demostración; el inicio de sesión aún no está activo.
-const demoPasswordHash = "DEMO_SEED_ONLY_NOT_A_LOGIN_HASH";
+// Cuenta pública ficticia para pruebas; nunca usar esta contraseña en producción.
+const demoPasswordHash = await bcrypt.hash("AquaDemo123!", 10);
 
 const ciudadanos = [
   [
