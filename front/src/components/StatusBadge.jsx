@@ -1,0 +1,8 @@
+import { STATUS_LABELS } from "../utils/format.js";
+export default function StatusBadge({ status }) {
+  return (
+    <span className={`status status-${String(status).toLowerCase()}`}>
+      {STATUS_LABELS[status] || status || "Sin estado"}
+    </span>
+  );
+}

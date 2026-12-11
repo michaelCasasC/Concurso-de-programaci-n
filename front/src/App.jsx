@@ -1,11 +1,39 @@
+import { BrowserRouter, Navigate, Route, Routes } from "react-router-dom";
+import { SiteLayout, CitizenLayout, ProviderLayout } from "./layouts/Layouts.jsx";
+import LandingPage from "./pages/LandingPage.jsx";
+import CitizenHome from "./pages/ciudadano/CitizenHome.jsx";
+import RequestPage from "./pages/ciudadano/RequestPage.jsx";
+import MapPage from "./pages/ciudadano/MapPage.jsx";
+import OrdersPage from "./pages/ciudadano/OrdersPage.jsx";
+import ProfilePage from "./pages/ciudadano/ProfilePage.jsx";
+import ProviderDashboard from "./pages/proveedor/ProviderDashboard.jsx";
+import ProviderOrders from "./pages/proveedor/ProviderOrders.jsx";
+import SavingsPage from "./pages/SavingsPage.jsx";
+import { PwaProvider } from "./components/pwa/PwaProvider.jsx";
+
 export default function App() {
   return (
-    <main className="min-h-screen bg-slate-50 text-slate-900">
-      <section className="mx-auto flex min-h-screen max-w-5xl flex-col items-center justify-center px-6 text-center">
-        <p className="mb-3 text-sm font-semibold uppercase tracking-[0.2em] text-sky-700">AquaLink SD</p>
-        <h1 className="text-4xl font-bold tracking-tight sm:text-5xl">Cada gota cuenta, cada entrega importa.</h1>
-        <p className="mt-4 max-w-xl text-slate-600">El punto de partida de la plataforma de abastecimiento colectivo de agua.</p>
-      </section>
-    </main>
+    <PwaProvider>
+      <BrowserRouter>
+        <Routes>
+          <Route element={<SiteLayout />}>
+            <Route path="/" element={<LandingPage />} />
+            <Route path="/ahorro" element={<SavingsPage />} />
+          </Route>
+          <Route path="/ciudadano" element={<CitizenLayout />}>
+            <Route index element={<CitizenHome />} />
+            <Route path="mapa" element={<MapPage />} />
+            <Route path="solicitar" element={<RequestPage />} />
+            <Route path="pedidos" element={<OrdersPage />} />
+            <Route path="perfil" element={<ProfilePage />} />
+          </Route>
+          <Route path="/proveedor" element={<ProviderLayout />}>
+            <Route index element={<ProviderDashboard />} />
+            <Route path="pedidos" element={<ProviderOrders />} />
+          </Route>
+          <Route path="*" element={<Navigate to="/" replace />} />
+        </Routes>
+      </BrowserRouter>
+    </PwaProvider>
   );
 }
