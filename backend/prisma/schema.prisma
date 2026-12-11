@@ -1,0 +1,100 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+enum RolUsuario {
+  CIUDADANO
+  PROVEEDOR
+}
+
+enum EstadoSolicitud {
+  PENDIENTE
+  AGRUPADA
+  CONFIRMADA
+  EN_CAMINO
+  ENTREGADA
+}
+
+enum EstadoGrupo {
+  DISPONIBLE
+  CONFIRMADO
+  EN_CAMINO
+  ENTREGADO
+}
+
+model Usuario {
+  id           Int        @id @default(autoincrement())
+  nombre       String
+  correo       String     @unique
+  passwordHash String
+  rol          RolUsuario @default(CIUDADANO)
+  createdAt    DateTime   @default(now())
+  updatedAt    DateTime   @updatedAt
+
+  solicitudes Solicitud[]
+  proveedor   Proveedor?
+}
+
+model Proveedor {
+  id              Int      @id @default(autoincrement())
+  usuarioId       Int      @unique
+  nombreComercial String
+  telefono        String?
+  capacidadLitros Int
+  costoPorViajeCentavos Int
+  disponible      Boolean  @default(true)
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+
+  usuario Usuario                @relation(fields: [usuarioId], references: [id], onDelete: Restrict)
+  grupos  GrupoAbastecimiento[]
+
+  @@index([disponible])
+}
+
+model Solicitud {
+  id                       Int              @id @default(autoincrement())
+  usuarioId                Int
+  grupoId                  Int?
+  sector                   String
+  direccion                String
+  latitud                  Float
+  longitud                 Float
+  litros                   Int
+  estado                   EstadoSolicitud @default(PENDIENTE)
+  costoEstimadoCentavos    Int?
+  createdAt                DateTime         @default(now())
+  updatedAt                DateTime         @updatedAt
+
+  usuario Usuario               @relation(fields: [usuarioId], references: [id], onDelete: Restrict)
+  grupo   GrupoAbastecimiento?   @relation(fields: [grupoId], references: [id], onDelete: Restrict)
+
+  @@index([estado, grupoId])
+  @@index([sector, estado])
+  @@index([usuarioId, createdAt])
+}
+
+model GrupoAbastecimiento {
+  id                              Int        @id @default(autoincrement())
+  proveedorId                     Int
+  sector                          String
+  capacidadLitros                 Int
+  litrosTotales                   Int        @default(0)
+  costoTotalCentavos              Int
+  costoIndividualReferenciaCentavos Int
+  ahorroEstimadoCentavos          Int        @default(0)
+  estado                          EstadoGrupo @default(DISPONIBLE)
+  createdAt                       DateTime   @default(now())
+  updatedAt                       DateTime   @updatedAt
+
+  proveedor  Proveedor  @relation(fields: [proveedorId], references: [id], onDelete: Restrict)
+  solicitudes Solicitud[]
+
+  @@index([proveedorId, estado])
+  @@index([sector, estado])
+}
